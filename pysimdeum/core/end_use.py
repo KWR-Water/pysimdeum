@@ -171,6 +171,13 @@ class Bathtub(EndUse):
     name: str = "Bathtub"
     wastewater_type: str = "greywater"
 
+    def fct_duration_intensity_temperature(self):
+        duration = self.fct_duration()
+        intensity = self.fct_intensity()
+        temperature = self.temperature()
+
+        return duration, intensity, temperature
+
     def fct_frequency(self, age:str|None=None):
         """Random function computing the frequency of use for the Bathtub end-use class.
 
@@ -256,7 +263,6 @@ class Bathtub(EndUse):
             for i in range(freq):
 
                 duration, intensity, temperature = self.fct_duration_intensity_temperature()
-                temperature = self.statistics['temperature']
                 prob_joint = normalize(prob_user * prob_usage)
 
                 start, end = sample_start_time(prob_joint, day_num, duration, previous_events, self.offset)
